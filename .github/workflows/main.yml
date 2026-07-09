@@ -15,7 +15,7 @@ jobs:
       - name: Install Flet
         run: |
           pip install flet
-          flet create app
+          flet create .
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -30,12 +30,11 @@ jobs:
 
       - name: Build APK
         run: |
-          cp main.py app/main.py
-          cd app
+          cp main.py main.py
           flet build apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: LoksewaGuru-App
-          path: app/build/apk/*.apk
+          path: build/apk/*.apk
